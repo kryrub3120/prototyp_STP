@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STP - System Predykcji Talentów Sportowych | Prototyp v1.0</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header z informacją o projekcie -->
+        <header class="header">
+            <div class="logo">
+                <h1>⚽ Soccer Talent Predictor</h1>
+                <p class="subtitle">Prototyp demonstracyjny v1.0 - 28.12.2022</p>
+            </div>
+            <div class="grant-info">
+                <p><strong>Sportpredictor Sp. z o.o.</strong></p>
+                <p>Projekt B+R: SPORTPREDICTOR-STP</p>
+                <p class="grant-number">POIR 01.03.01-00-0083/V.DV.001-02.00/22</p>
+            </div>
+        </header>
+
+        <!-- Opis projektu -->
+        <section class="info-panel">
+            <h2>📊 O Projekcie</h2>
+            <p>
+                <strong>Model predykcyjny:</strong> Sieć neuronowa MLP 14-5-1<br>
+                <strong>Cel:</strong> Predykcja czasu biegu na 30m w oparciu o parametry antropometryczne i motoryczne<br>
+                <strong>Baza danych:</strong> 740 przypadków, dzieci 10-18 lat (PZPN, Akademie Piłkarskie)
+            </p>
+        </section>
+
+        <!-- Formularz wejściowy -->
+        <section class="input-section">
+            <h2>📝 Dane Zawodnika</h2>
+            
+            <div class="form-grid">
+                <!-- Dane podstawowe -->
+                <div class="form-group">
+                    <label for="playerName">Imię i nazwisko:</label>
+                    <input type="text" id="playerName" placeholder="Jan Kowalski" value="Jan Kowalski">
+                </div>
+
+                <div class="form-group">
+                    <label for="calendarAge">Wiek kalendarzowy (lata):</label>
+                    <input type="number" id="calendarAge" step="0.1" value="14.5" min="10" max="18">
+                </div>
+
+                <!-- Parametry antropometryczne -->
+                <div class="form-group">
+                    <label for="bodyHeight">Wysokość ciała (cm):</label>
+                    <input type="number" id="bodyHeight" step="0.1" value="165" min="120" max="200">
+                </div>
+
+                <div class="form-group">
+                    <label for="bodyMass">Masa ciała (kg):</label>
+                    <input type="number" id="bodyMass" step="0.1" value="55" min="30" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="sittingHeight">Wysokość siedzeniowa (cm):</label>
+                    <input type="number" id="sittingHeight" step="0.1" value="85" min="60" max="120">
+                </div>
+
+                <!-- Status biologiczny -->
+                <div class="form-group">
+                    <label for="agePHV">Wiek PHV (lata):</label>
+                    <input type="number" id="agePHV" step="0.1" value="13.8" min="10" max="16">
+                </div>
+
+                <div class="form-group">
+                    <label for="maturityOffset">Maturity Offset (lata):</label>
+                    <input type="number" id="maturityOffset" step="0.1" value="0.7" min="-3" max="3">
+                </div>
+
+                <!-- Testy skocznościowe -->
+                <div class="form-group">
+                    <label for="squatJump">Squat Jump (cm):</label>
+                    <input type="number" id="squatJump" step="0.1" value="28" min="10" max="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="cmj">Counter Movement Jump (cm):</label>
+                    <input type="number" id="cmj" step="0.1" value="30" min="10" max="60">
+                </div>
+
+                <!-- Testy szybkościowe -->
+                <div class="form-group">
+                    <label for="sprint5m">Czas biegu 5m (s):</label>
+                    <input type="number" id="sprint5m" step="0.01" value="1.15" min="0.8" max="2.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="sprint10m">Czas biegu 10m (s):</label>
+                    <input type="number" id="sprint10m" step="0.01" value="1.95" min="1.5" max="3.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="sprint15m">Czas biegu 15m (s):</label>
+                    <input type="number" id="sprint15m" step="0.01" value="2.65" min="2.0" max="4.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="sprint20m">Czas biegu 20m (s):</label>
+                    <input type="number" id="sprint20m" step="0.01" value="3.35" min="2.5" max="5.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="sprint25m">Czas biegu 25m (s):</label>
+                    <input type="number" id="sprint25m" step="0.01" value="4.05" min="3.0" max="6.0">
+                </div>
+            </div>
+
+            <button class="btn-predict" onclick="runPrediction()">🚀 Wykonaj Predykcję</button>
+        </section>
+
+        <!-- Wyniki -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>📈 Wyniki Predykcji</h2>
+            
+            <div class="result-card main-result">
+                <h3>Predykcja czasu biegu 30m w wieku 18 lat</h3>
+                <div class="prediction-value" id="predictionValue">-</div>
+                <p class="prediction-label">sekund</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4>Kategoria Potencjału</h4>
+                    <div id="potentialCategory" class="category-badge">-</div>
+                </div>
+
+                <div class="result-card">
+                    <h4>Pewność Predykcji</h4>
+                    <div id="confidence" class="confidence-value">-</div>
+                </div>
+
+                <div class="result-card">
+                    <h4>Status Biologiczny</h4>
+                    <div id="maturityStatus" class="status-text">-</div>
+                </div>
+            </div>
+
+            <!-- Wizualizacja sieci neuronowej -->
+            <div class="neural-network-viz">
+                <h3>🧠 Architektura Sieci Neuronowej MLP 14-5-1</h3>
+                <canvas id="networkCanvas" width="800" height="300"></canvas>
+                <p class="viz-description">
+                    Warstwa wejściowa: 14 neuronów | Warstwa ukryta: 5 neuronów (Tanh) | Warstwa wyjściowa: 1 neuron (Linear)
+                </p>
+            </div>
+
+            <!-- Szczegóły obliczeń -->
+            <div class="calculation-details">
+                <h3>🔢 Szczegóły Obliczeń</h3>
+                <div id="calculationSteps" class="calc-steps"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2022 Sportpredictor Sp. z o.o. | Projekt B+R w ramach POIR.01.03.01-00-0083</p>
+            <p>Przeprowadzenie prac badawczych umożliwiających opracowanie innowacyjnego modelu predykcji 
+               predyspozycji do gry w piłkę nożną opartego o innowacyjny algorytm porównawczy 
+               względem statusu biologicznego</p>
+            <p style="margin-top: 15px;"><strong>Kontakt:</strong> Tel: 697 319 807 | Email: biuro@sportpredictors.com</p>
+            <p class="version">Soccer Talent Predictor - Prototyp v1.0 - Data: 28.12.2022</p>
+        </footer>
+    </div>
+
+    <script src="mlp-model.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

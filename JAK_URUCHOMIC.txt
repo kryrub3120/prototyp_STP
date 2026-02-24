@@ -1,0 +1,150 @@
+════════════════════════════════════════════════════════════════════
+  SOCCER TALENT PREDICTOR - Prototyp v1.0
+  Instrukcja Uruchomienia
+  Data: 28.12.2022
+════════════════════════════════════════════════════════════════════
+
+📋 SZYBKI START (najprostszy sposób):
+
+1. Rozpakuj archiwum ZIP
+2. Otwórz plik "index.html" w przeglądarce internetowej
+   (kliknij dwukrotnie lub przeciągnij do przeglądarki)
+3. Gotowe! Aplikacja działa.
+
+
+════════════════════════════════════════════════════════════════════
+
+📖 INSTRUKCJA KROK PO KROKU:
+
+KROK 1: Rozpakowanie
+-------------------
+- Rozpakuj plik "Soccer_Talent_Predictor_v1.0_Prototyp.zip"
+- Upewnij się, że wszystkie pliki są w jednym katalogu
+
+
+KROK 2: Uruchomienie
+--------------------
+OPCJA A - Bezpośrednie otwarcie (ZALECANE):
+  • Windows: Kliknij prawym przyciskiem na "index.html" 
+    → Otwórz za pomocą → Chrome/Firefox/Edge
+  
+  • macOS: Kliknij prawym na "index.html" 
+    → Otwórz za pomocą → Safari/Chrome/Firefox
+  
+  • Linux: Prawy przycisk na "index.html" 
+    → Otwórz za pomocą → Firefox/Chromium
+
+OPCJA B - Lokalny serwer (dla programistów):
+  • Python 2.x:
+    python -m SimpleHTTPServer 8000
+    Otwórz: http://localhost:8000
+  
+  • Python 3.x:
+    python -m http.server 8000
+    Otwórz: http://localhost:8000
+  
+  • Node.js (jeśli zainstalowany):
+    npx http-server
+    Otwórz: http://localhost:8080
+
+
+KROK 3: Użytkowanie
+-------------------
+1. Wypełnij formularz z danymi zawodnika (14 parametrów)
+2. Kliknij czerwony przycisk "🚀 Wykonaj Predykcję"
+3. Poczekaj na wyniki (instant)
+4. Przejrzyj:
+   - Predykcję czasu biegu 30m
+   - Kategorię potencjału
+   - Wizualizację sieci neuronowej
+   - Szczegóły obliczeń
+
+
+════════════════════════════════════════════════════════════════════
+
+🔧 WYMAGANIA SYSTEMOWE:
+
+Minimalne:
+----------
+• System operacyjny: Windows 7+, macOS 10.12+, Linux
+• Przeglądarka: 
+  - Chrome 90+
+  - Firefox 88+
+  - Safari 14+
+  - Edge 90+
+• RAM: 2 GB
+• Rozdzielczość ekranu: 1024x768 lub wyższa
+
+Zalecane:
+---------
+• System: Windows 10/11, macOS 12+, Ubuntu 20.04+
+• Przeglądarka: Najnowsza wersja Chrome/Firefox/Safari/Edge
+• RAM: 4 GB+
+• Rozdzielczość: 1920x1080 (Full HD)
+
+
+════════════════════════════════════════════════════════════════════
+
+📁 STRUKTURA PLIKÓW:
+
+Soccer_Talent_Predictor_v1.0/
+├── index.html                    # ← GŁÓWNY PLIK - otwórz ten!
+├── styles.css                    # Stylizacja
+├── app.js                        # Logika aplikacji
+├── mlp-model.js                  # Sieć neuronowa
+├── README.md                     # Dokumentacja użytkownika
+├── DOKUMENTACJA_TECHNICZNA.md   # Dokumentacja techniczna
+└── JAK_URUCHOMIC.txt            # Ten plik
+
+
+════════════════════════════════════════════════════════════════════
+
+❓ NAJCZĘSTSZE PROBLEMY:
+
+Problem: "Plik nie otwiera się"
+Rozwiązanie: Upewnij się, że masz przeglądarkę internetową.
+             Spróbuj przeciągnąć plik do okna przeglądarki.
+
+Problem: "Strona jest pusta/biała"
+Rozwiązanie: Sprawdź czy wszystkie pliki (.html, .css, .js) 
+             są w tym samym katalogu.
+
+Problem: "Przyciski nie działają"
+Rozwiązanie: Upewnij się, że JavaScript jest włączony w przeglądarce.
+             Spróbuj odświeżyć stronę (F5 lub Ctrl+R).
+
+Problem: "Aplikacja nie wygląda dobrze na telefonie"
+Rozwiązanie: Aplikacja jest zoptymalizowana pod desktop.
+             Użyj komputera lub tabletu dla najlepszych efektów.
+
+
+════════════════════════════════════════════════════════════════════
+
+📞 WSPARCIE TECHNICZNE:
+
+Sportpredictor Sp. z o.o.
+Tel: 697 319 807
+Email: biuro@sportpredictors.com
+
+Projekt B+R: SPORTPREDICTOR-STP
+Nr Umowy: POIR.01.03.01-00-0083/V.DV.001-02.00/22
+
+
+════════════════════════════════════════════════════════════════════
+
+📝 DODATKOWE INFORMACJE:
+
+• Aplikacja działa w trybie offline (bez Internetu)
+• Wszystkie obliczenia wykonywane są lokalnie w przeglądarce
+• Żadne dane nie są wysyłane do serwera
+• Aplikacja nie wymaga instalacji dodatkowego oprogramowania
+• Kompatybilna z Windows, macOS i Linux
+
+
+════════════════════════════════════════════════════════════════════
+
+© 2022 Sportpredictor Sp. z o.o.
+Wszystkie prawa zastrzeżone.
+
+Prototyp demonstracyjny - wersja 1.0
+Data wydania: 28 grudnia 2022

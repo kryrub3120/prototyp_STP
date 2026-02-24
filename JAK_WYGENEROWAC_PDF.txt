@@ -1,0 +1,103 @@
+════════════════════════════════════════════════════════════════
+  JAK WYGENEROWAĆ DOKUMENTACJĘ PDF
+  Soccer Talent Predictor - Prototyp v1.0
+════════════════════════════════════════════════════════════════
+
+📄 GENEROWANIE PDF Z PLIKÓW MARKDOWN
+
+Masz dwa pliki dokumentacji w formacie Markdown (.md):
+1. README.md - Dokumentacja użytkownika
+2. DOKUMENTACJA_TECHNICZNA.md - Dokumentacja techniczna
+
+
+════════════════════════════════════════════════════════════════
+
+METODA 1: Visual Studio Code (zalecana)
+----------------------------------------
+
+1. Otwórz plik w VS Code (README.md lub DOKUMENTACJA_TECHNICZNA.md)
+
+2. Zainstaluj rozszerzenie "Markdown PDF":
+   - Naciśnij Ctrl+Shift+X (Cmd+Shift+X na Mac)
+   - Wyszukaj "Markdown PDF"
+   - Zainstaluj rozszerzenie od "yzane"
+
+3. Wygeneruj PDF:
+   - Otwórz plik .md
+   - Naciśnij Ctrl+Shift+P (Cmd+Shift+P na Mac)
+   - Wpisz "Markdown PDF: Export (pdf)"
+   - Naciśnij Enter
+
+4. PDF zostanie zapisany w tym samym folderze
+
+
+════════════════════════════════════════════════════════════════
+
+METODA 2: Online (szybka)
+--------------------------
+
+1. Otwórz stronę: https://www.markdowntopdf.com/
+
+2. Przeciągnij plik .md na stronę lub wklej treść
+
+3. Kliknij "Convert to PDF"
+
+4. Pobierz wygenerowany plik PDF
+
+
+════════════════════════════════════════════════════════════════
+
+METODA 3: Pandoc (dla programistów)
+------------------------------------
+
+1. Zainstaluj Pandoc: https://pandoc.org/installing.html
+
+2. Otwórz terminal w folderze z plikami
+
+3. Wykonaj komendy:
+
+   pandoc README.md -o README.pdf
+
+   pandoc DOKUMENTACJA_TECHNICZNA.md -o DOKUMENTACJA_TECHNICZNA.pdf
+
+
+════════════════════════════════════════════════════════════════
+
+METODA 4: Chrome/Edge (uniwersalna)
+------------------------------------
+
+1. Otwórz plik .md w edytorze tekstu
+
+2. Skopiuj całą zawartość (Ctrl+A, Ctrl+C)
+
+3. Wklej na stronę: https://stackedit.io/app
+
+4. W menu wybierz: File → Export to disk → As PDF
+
+5. Zapisz plik
+
+
+════════════════════════════════════════════════════════════════
+
+📋 SUGEROWANE NAZWY PLIKÓW PDF:
+
+README.md → 
+"Soccer_Talent_Predictor_Instrukcja_Uzytkownika_28.12.2022.pdf"
+
+DOKUMENTACJA_TECHNICZNA.md → 
+"Soccer_Talent_Predictor_Dokumentacja_Techniczna_28.12.2022.pdf"
+
+
+════════════════════════════════════════════════════════════════
+
+💡 WSKAZÓWKI:
+
+• Najszybsza metoda: VS Code + Markdown PDF extension
+• Jeśli nie chcesz instalować: użyj metody online
+• Oba pliki .md są już gotowe do konwersji
+• Możesz też po prostu otworzyć .md w przeglądarce i wydrukować
+
+
+════════════════════════════════════════════════════════════════
+
+© 2022 Sportpredictor Sp. z o.o.
